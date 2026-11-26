@@ -1,0 +1,20 @@
+services:
+  qracer:
+    build:
+      context: ../..
+      dockerfile: docker/full-project-qracer/Dockerfile
+      args:
+        # Si publicas la app en una subruta (p. ej. https://tuweb.es/qracer) pon BASE_PATH=/qracer en .env
+        NEXT_PUBLIC_BASE_PATH: ${BASE_PATH:-}
+    restart: always
+    environment:
+      # Opcional: clave para firmar las sesiones de los creadores. Si no se define, se genera sola.
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    ports:
+      - "5000:3000"
+    volumes:
+      # Perfiles, cuestionarios y resultados: se conservan entre reinicios y actualizaciones
+      - qracer_data:/data
+
+volumes:
+  qracer_data:

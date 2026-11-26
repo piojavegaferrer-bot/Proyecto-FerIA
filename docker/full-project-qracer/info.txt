@@ -1,0 +1,20 @@
+Comandos para eliminar la imagen y volver a construirla:
+
+docker compose -f docker/full-project-app1/docker-compose.app1.yaml down -v
+docker image rm full-project-app1:latest
+docker compose -f docker/full-project-app1/docker-compose.app1.yaml up -d
+
+
+Para conservar los datos de la base de datos Porstgres:
+Almacenados en volumen: *_data
+Para copia de seguridad y restauración ver instrucciones en @/docker/postgres-db-app1/info.txt
+
+Cuando realizo cambios en el proyecto y quiero verlos en el navegador, debo subir la imagen:
+
+$ ./scripts/upload_docker.sh
+$ pnpm run upload
+
+pero para que docker compose actualice los cambios debo realizar: (en ~/DWES/test/)
+
+docker compose -f docker/full-project-app1/docker-compose.app1.yaml \ 
+    up -d --build --force-recreate -V app1
